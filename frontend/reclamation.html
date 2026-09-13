@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion des Réclamations</title>
+    <link rel="stylesheet" href="css/reclamation.css">
+</head>
+<body>
+    <!-- Motifs géométriques décoratifs -->
+    <div class="geometric-pattern pattern-circle"></div>
+    <div class="geometric-pattern pattern-diamond"></div>
+    <div class="geometric-pattern pattern-circle"></div>
+
+    <!-- Titre principal -->
+    <h1 class="system-title">Système de Gestion des Réclamations</h1>
+
+    <div class="container">
+        <!-- Page de connexion -->
+        <div id="loginPage" style="display: block;">
+            <div class="login-container">
+                <div class="auth-box">
+                    <h2>✨ Connexion</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Nom d'utilisateur</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn">Se connecter</button>
+                        <div id="loginError" class="error-message" style="display: none;"></div>
+                    </form>
+                    <div class="switch-auth">
+                        Pas de compte ? <a href="#" onclick="showSignup()">Créer un compte</a>
+                    </div>
+                </div>
+
+                <div class="login-image">
+                    <!-- Image de l'agence GAT Assurances -->
+                    <img src="img/gat1.png" alt="GAT Assurances - Agence RAOLF GUNSA">
+                </div>
+            </div>
+
+            
+        </div>
+
+        <!-- Page d'inscription -->
+        <div id="signupPage" style="display: none;">
+            <div class="auth-box">
+                <h2>🌸 Créer un compte</h2>
+                <form id="signupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signupPrenom">Prénom</label>
+                            <input type="text" id="signupPrenom" name="prenom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupNom">Nom</label>
+                            <input type="text" id="signupNom" name="nom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupUsername">Nom d'utilisateur</label>
+                        <input type="text" id="signupUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Mot de passe</label>
+                        <input type="password" id="signupPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Créer le compte</button>
+                    <div id="signupError" class="error-message" style="display: none;"></div>
+                </form>
+                <div class="switch-auth">
+                    Déjà un compte ? <a href="#" onclick="showLogin()">Se connecter</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application principale -->
+        <div id="app">
+            <div class="header">
+                <h1>💎 Gestion des Réclamations</h1>
+                <div class="user-info">
+                    <span id="userWelcome">Bienvenue</span>
+                    <button class="logout-btn" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Onglets Client -->
+            <div id="clientTabs" class="tabs" style="display: none;">
+                <button class="tab active" onclick="showSection('chatbot', this)">💬 Chat Support</button>
+                <button class="tab" onclick="showSection('form', this)">📝 Nouvelle Réclamation</button>
+            </div>
+
+            <!-- Onglets Admin -->
+            <div id="adminTabs" class="tabs" style="display: none;">
+                <button class="tab active" onclick="showSection('dashboard', this)">📊 Dashboard</button>
+                <button class="tab" onclick="showSection('chatbot', this)">💬 Chat Support</button>
+            </div>
+
+            <!-- Section Chatbot -->
+            <div id="chatbot" class="section chatbot-section active">
+                <h2>💬 Assistant Support</h2>
+                <div class="chat-container">
+
+                    <!-- En-tête : identité de l'assistant et état de connexion -->
+                    <div class="chat-header">
+                        <div class="chat-avatar" aria-hidden="true">🤖</div>
+                        <div class="chat-identity">
+                            <strong>Assistant GAT</strong>
+                            <span id="chatStatus" class="chat-status">
+                                <i class="status-dot"></i> En ligne
+                            </span>
+                        </div>
+                        <button type="button" id="chatResetBtn" class="chat-reset-btn"
+                                onclick="resetConversation()"
+                                title="Démarrer une nouvelle conversation">
+                            ↻ Nouvelle conversation
+                        </button>
+                    </div>
+
+                    <!-- Barre de progression affichée pendant la création d'un dossier -->
+                    <div id="chatProgress" class="chat-progress" hidden>
+                        <div class="chat-progress-bar"><span id="chatProgressFill"></span></div>
+                        <span id="chatProgressLabel" class="chat-progress-label"></span>
+                    </div>
+
+                    <!-- Fil de discussion : aria-live pour les lecteurs d'écran -->
+                    <div id="chatMessages" class="chat-messages" role="log"
+                         aria-live="polite" aria-label="Conversation avec l'assistant">
+                    </div>
+
+                    <!-- Réponses rapides proposées par l'assistant -->
+                    <div id="chatSuggestions" class="chat-suggestions" hidden></div>
+
+                    <div class="chat-input-container">
+                        <label for="chatInput" class="sr-only">Votre message</label>
+                        <textarea id="chatInput" class="chat-input" rows="1"
+                                  placeholder="Écrivez votre message… (Entrée pour envoyer)"
+                                  autocomplete="off"></textarea>
+                        <button type="button" id="chatSendBtn" class="send-btn"
+                                onclick="sendMessage()">
+                            <span class="send-label">Envoyer</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Formulaire -->
+            <div id="form" class="section form-section">
+                <h2>📝 Nouvelle Réclamation</h2>
+                <div class="form-container">
+                    <h3>Détails de votre réclamation</h3>
+                    <form id="reclamationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" name="nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom *</label>
+                                <input type="text" id="prenom" name="prenom" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telephone">Téléphone</label>
+                                <input type="tel" id="telephone" name="telephone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="priorite">Priorité</label>
+                            <select id="priorite" name="priorite">
+                                <option value="Normale">Normale</option>
+                                <option value="Haute">Haute</option>
+                                <option value="Urgente">Urgente</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description du problème *</label>
+                            <textarea id="description" name="description" 
+                                    placeholder="Décrivez votre problème en détail..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Soumettre la réclamation</button>
+                    </form>
+                    <div id="formSuccess" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Section Dashboard Admin -->
+            <div id="dashboard" class="section dashboard-section">
+                <h2>📊 Dashboard Administrateur</h2>
+                
+                <!-- Statistiques -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalReclamations">0</h3>
+                        <p>Total Réclamations</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="enAttenteCount">0</h3>
+                        <p>En Attente</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="traiteeCount">0</h3>
+                        <p>Traitées</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="urgentCount">0</h3>
+                        <p>Urgentes</p>
+                    </div>
+                </div>
+
+                <!-- Filtres -->
+                <div class="filters">
+                    <input type="text" id="searchBox" placeholder="Rechercher..." oninput="filterReclamations()">
+                    <select id="statusFilter" onchange="filterReclamations()">
+                        <option value="">Tous les statuts</option>
+                        <option value="En attente">En attente</option>
+                        <option value="Traitée">Traitée</option>
+                    </select>
+                    <select id="priorityFilter" onchange="filterReclamations()">
+                        <option value="">Toutes les priorités</option>
+                        <option value="Normale">Normale</option>
+                        <option value="Haute">Haute</option>
+                        <option value="Urgente">Urgente</option>
+                    </select>
+                </div>
+                
+
+                <!-- Tableau des réclamations -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Actions</th>
+                <th>Voir détails</th>
+            </tr>
+        </thead>
+        <tbody id="reclamationsTableBody">
+            <!-- Les données seront chargées ici -->
+        </tbody>
+    </table>
+</div>
+    
+
+    <script src="js/reclamation.js"></script>
+</body>
+</html>

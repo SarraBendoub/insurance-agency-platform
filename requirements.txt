@@ -1,0 +1,12 @@
+# Plateforme de gestion des sinistres — dépendances de l'API
+#
+# Noyau : suffit à faire tourner l'application complète, assistant compris.
+# Le moteur de dialogue est écrit en Python pur, sans dépendance externe.
+flask
+flask-cors
+
+# Arbitre de classification zero-shot — FACULTATIF.
+# Nécessaire uniquement si vous lancez le serveur avec CHATBOT_IA=1.
+# Représente environ 1,6 Go de téléchargement au premier démarrage.
+# transformers
+# torch

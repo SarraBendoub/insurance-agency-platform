@@ -1,0 +1,6311 @@
+/* =================================================
+   VARIABLES CSS - Définition des propriétés globales
+   ================================================= */
+:root {
+  /* Palette de couleurs */
+  --primary-color: #f8d2f7;
+  --gat-violet: #771568;
+  --gat-rouge: #e32216;
+  --gat-jaune: #fab903;
+  --white: #ffffff;
+  --black: #000000;
+  
+  /* Système d'ombres */
+  --shadow-light: 0 4px 15px rgba(139, 92, 246, 0.1);
+  --shadow-medium: 0 8px 30px rgba(139, 92, 246, 0.15);
+  --shadow-heavy: 0 15px 50px rgba(139, 92, 246, 0.2);
+  
+  /* Animations */
+  --transition: all 0.3s ease;
+  --border-radius: 15px;
+}
+
+/* =============================================
+   RESET ET STYLES DE BASE
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--primary-color);
+  color: var(--black);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+}
+
+/* =============================================
+   NAVBAR RESPONSIVE
+   ============================================ */
+.navbar {
+  background: rgba(255, 240, 245, 0.95) !important;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  padding: 1rem 0;
+  box-shadow: var(--shadow-light);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.navbar-brand {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--black) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.navbar-brand img {
+  height: 30px !important;
+  object-fit: contain !important;
+  margin-right: 0.75rem !important;
+}
+
+.nav-link {
+  color: var(--black) !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  transition: var(--transition) !important;
+  border-radius: 25px !important;
+  margin: 0 0.2rem !important;
+}
+.nav-item-with-badge .new-badge {
+  font-size: 0.7rem;
+  padding: 3px 6px;
+  vertical-align: middle;
+}
+
+.nav-link:hover
+ {
+  color: var(--white) !important;
+  background: var(--gat-violet) !important;
+  transform: translateY(-2px) !important;
+}
+
+.navbar-toggler {
+  border: none !important;
+  padding: 0.25rem 0.5rem !important;
+  background: var(--gat-violet) ;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none !important;
+  background: var(--gat-violet) ;
+}
+
+/* Style du badge NEW */
+.nav-item-with-badge {
+  position: relative;
+}
+
+.new-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  animation: pulse 2s infinite;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+}
+
+/* Animation du badge */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+
+
+/* Badge NEW avec animation pulse */
+.nav-item-with-badge {
+    position: relative;
+}
+
+.new-badge {
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulse 2s infinite;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+    z-index: 10;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+/* =============================================
+   HERO SECTION RESPONSIVE
+   ============================================ */
+.hero-section {
+  min-height: 100vh;
+  background: (--primary-color);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 80px 0 20px;
+}
+
+/* Contenu principal centré */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* =============================================
+   LOGO PRINCIPAL RESPONSIVE
+   ============================================ */
+.hero-logo {
+  max-width: 100%;
+  width: 600px;
+  height: auto;
+  display: block;
+  margin: 0 auto 2rem auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+  transition: var(--transition);
+  border-radius: 12px;
+}
+
+.hero-logo:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+}
+
+/* =============================================
+   CARTE FLOTTANTE GAUCHE (Photo)
+   ============================================ */
+.floating-card.left {
+  position: absolute;
+  left: 5%;
+  top: 30%;
+  transform: translateY(-50%);
+  width: 280px;
+  z-index: 3;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+  background-color: #f8f9fa;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: var(--transition);
+}
+
+/* =============================================
+   CARTE FLOTTANTE DROITE
+   ============================================ */
+.floating-card.right {
+  position: absolute;
+  right: 5%;
+  top: 30%;
+  transform: translateY(-50%);
+  width: 280px;
+  z-index: 3;
+}
+
+.floating-card .card {
+  background: rgba(255, 240, 245, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: var(--border-radius);
+  color: var(--black);
+  box-shadow: var(--shadow-medium);
+  transition: var(--transition);
+}
+
+.floating-card .card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.card-title {
+  color: var(--gat-violet);
+  font-weight: 600;
+}
+
+/* Icône avec fond rouge */
+.bg-red-solid {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* =============================================
+   BOUTONS HERO
+   ============================================ */
+.hero-buttons {
+  margin-top: 2.5rem;
+}
+
+.hero-buttons .btn-primary {
+  background: var(--gat-violet);
+  border: none;
+  padding: 1.2rem 2.5rem;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-medium);
+  color: var(--white);
+}
+
+.hero-buttons .btn-primary:hover {
+  background: var(--gat-rouge);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.hero-buttons .btn-outline-primary {
+  border: 2px solid var(--gat-violet);
+  color: var(--gat-violet);
+  padding: 1.2rem 2.5rem;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: var(--transition);
+  background: transparent;
+}
+
+.hero-buttons .btn-outline-primary:hover {
+  background: var(--gat-violet);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* =============================================
+   INDICATEUR DE SCROLL
+   ============================================ */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  animation: bounce 2s infinite;
+  text-decoration: none;
+}
+
+.scroll-arrow {
+  width: 30px;
+  height: 30px;
+  border-bottom: 3px solid var(--gat-violet);
+  border-right: 3px solid var(--gat-violet);
+  transform: rotate(45deg);
+  margin: -15px auto 0;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  40% {
+    transform: translateY(-20px) translateX(-50%);
+  }
+  60% {
+    transform: translateY(-10px) translateX(-50%);
+  }
+}
+
+/* =============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablettes (992px et moins) */
+@media (max-width: 992px) {
+  .hero-logo {
+    width: 500px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .floating-card.left,
+  .floating-card.right {
+    width: 240px;
+  }
+  
+  .floating-card.left {
+    left: 1%;
+  }
+  
+  .floating-card.right {
+    right: 1%;
+  }
+  
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-outline-primary {
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablettes portrait (768px et moins) */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 100px 0 20px;
+  }
+  
+  .hero-logo {
+    width: 400px;
+    margin-bottom: 1rem;
+  }
+  
+  .floating-card.left,
+  .floating-card.right {
+    display: none !important; /* Masquer les cartes flottantes sur tablettes */
+  }
+  
+  .hero-content {
+    padding: 2rem 1.5rem;
+  }
+  
+  .hero-buttons {
+    margin-top: 2rem;
+  }
+  
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-outline-primary {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-buttons .btn-primary {
+    margin-right: 0 !important;
+  }
+}
+
+/* Mobiles (576px et moins) */
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 90px 0 20px;
+    min-height: 100vh;
+  }
+  
+  .hero-logo {
+    width: 300px;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-content {
+    padding: 0 1rem;
+  }
+  
+  .hero-content .lead {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-buttons {
+    margin-top: 1.5rem;
+  }
+  
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-outline-primary {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .scroll-indicator {
+    bottom: 20px;
+  }
+  
+  .scroll-arrow {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* Petits mobiles (400px et moins) */
+@media (max-width: 400px) {
+  .hero-logo {
+    width: 250px;
+  }
+  
+  .hero-content .lead {
+    font-size: 1rem;
+  }
+  
+  .navbar-brand {
+    font-size: 0.9rem;
+  }
+  
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-outline-primary {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.8rem;
+  }
+}
+
+
+
+ /*
+        *************************
+         Section Statistiques 
+         ************************/
+        /* style.css */
+
+        :root {
+            --primary-bg: #f8d2f7;
+            --yellow-color: #fab903;
+            --yellow-hover: #ffed4a;
+            --red-color: #e32216;
+            --red-hover: #ff3742;
+            --purple-color: #771568;
+            --purple-hover: #7b1fa2;
+            --white: #ffffff;
+            --dark: #2c3e50;
+            --light-gray: #f8f9fa;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Section principale */
+        .stats-section {
+            background: #f8d2f7;
+            min-height: 100vh;
+            position: relative;
+            padding: clamp(60px, 10vw, 80px) 0;
+        }
+
+        /* Titre de section */
+        .section-title {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 600;
+            color: #771568;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+
+        /* Cartes statistiques principales */
+        .stat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: clamp(25px, 5vw, 40px) clamp(20px, 4vw, 30px);
+            text-align: center;
+            height: 100%;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--yellow-color), var(--red-color), var(--purple-color));
+            transition: height 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            height: 8px;
+        }
+
+        /* Icônes statistiques */
+        .stat-icon {
+            width: clamp(60px, 12vw, 80px);
+            height: clamp(60px, 12vw, 80px);
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .stat-icon i {
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon i {
+            transform: scale(1.2);
+        }
+
+        /* Couleurs des cartes */
+        .yellow-card .stat-icon {
+            background: linear-gradient(135deg, var(--yellow-color), var(--yellow-hover));
+        }
+
+        .red-card .stat-icon {
+            background: linear-gradient(135deg, var(--red-color), var(--red-hover));
+        }
+
+        .purple-card .stat-icon {
+            background: linear-gradient(135deg, var(--purple-color), var(--purple-hover));
+        }
+
+        /* Nombres statistiques */
+        .stat-number {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .stat-suffix {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+            color: var(--dark);
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        /* Labels statistiques */
+        .stat-label {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-description {
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            color: var(--dark);
+            opacity: 0.7;
+        }
+
+        /* Statistiques secondaires */
+        .secondary-stat {
+            background: var(--white);
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 25px);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .secondary-stat:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .secondary-icon {
+            width: clamp(50px, 10vw, 60px);
+            height: clamp(50px, 10vw, 60px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .secondary-number {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .secondary-label {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .secondary-sublabel {
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            color: var(--dark);
+            opacity: 0.7;
+        }
+
+        /* Section Call to Action */
+        .cta-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 4vw, 30px);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: #e32216;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .cta-title {
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+            font-weight: 700;
+            color: #771568;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background: #fab903;
+            color: var(--white);
+            border: none;
+            padding: clamp(12px, 3vw, 15px) clamp(30px, 6vw, 40px);
+            border-radius: 50px;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.4);
+            color: #fab903;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* Éléments flottants décoratifs */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: clamp(60px, 12vw, 100px);
+            height: clamp(60px, 12vw, 100px);
+            background: #fab903;   
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: clamp(100px, 20vw, 150px);
+            height: clamp(100px, 20vw, 150px);
+            background: #e32216;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .circle-3 {
+            width: clamp(50px, 10vw, 80px);
+            height: clamp(50px, 10vw, 80px);
+            background: #771568;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .floating-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            opacity: 0.2;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .triangle-1 {
+            border-left: clamp(20px, 4vw, 30px) solid transparent;
+            border-right: clamp(20px, 4vw, 30px) solid transparent;
+            border-bottom: clamp(35px, 7vw, 50px) solid #fab903;
+            top: 30%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+
+        .triangle-2 {
+            border-left: clamp(25px, 5vw, 40px) solid transparent;
+            border-right: clamp(25px, 5vw, 40px) solid transparent;
+            border-bottom: clamp(40px, 8vw, 60px) solid #e32216;
+            bottom: 40%;
+            right: 30%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Animations de comptage */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-number, .secondary-number {
+            animation: countUp 0.8s ease-out;
+        }
+
+        /* Améliorations responsive spécifiques */
+        @media (max-width: 576px) {
+            .secondary-stat .d-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .secondary-stat .ms-3 {
+                margin-left: 0 !important;
+                margin-top: 15px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 991px) {
+            .stats-section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1200px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1400px;
+            }
+        }
+
+        /* Corrections pour les éléments flottants sur petits écrans */
+        @media (max-width: 480px) {
+            .floating-circle {
+                opacity: 0.2;
+            }
+            
+            .floating-triangle {
+                opacity: 0.15;
+            }
+        }
+
+        /* Optimisations pour les tablettes */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .stat-card {
+                margin-bottom: 30px;
+            }
+            
+            .secondary-stat {
+                margin-bottom: 25px;
+            }
+        }
+
+        /* Ajustements pour les très grands écrans */
+        @media (min-width: 1600px) {
+            .stats-section {
+                padding: 100px 0;
+            }
+        }
+
+
+
+/**** Section Partenariat ****/
+     * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8d2f7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .partners-section {
+            padding: 80px 0;
+            background: #f8d2f7;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Motifs décoratifs améliorés */
+        .pattern-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .pattern-group {
+            position: absolute;
+        }
+
+        .pattern-top-left {
+            top: 50px;
+            left: 50px;
+            width: 300px;
+            height: 250px;
+        }
+
+        .pattern-top-right {
+            top: 50px;
+            right: 50px;
+            width: 300px;
+            height: 250px;
+        }
+
+        .pattern-center-left {
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%);
+            width: 250px;
+            height: 200px;
+        }
+
+        .pattern-center-right {
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            width: 250px;
+            height: 200px;
+        }
+
+        .pattern-bottom-left {
+            bottom: 50px;
+            left: 50px;
+            width: 300px;
+            height: 250px;
+        }
+
+        .pattern-bottom-right {
+            bottom: 50px;
+            right: 50px;
+            width: 300px;
+            height: 250px;
+        }
+
+        /* Styles pour les triangles */
+        .triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        /* Positionnement des triangles dans chaque groupe */
+        .pattern-top-left .triangle-1 {
+            top: 20px;
+            left: 30px;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid rgba(220, 38, 38, 0.4);
+        }
+
+        .pattern-top-left .triangle-2 {
+            top: 80px;
+            left: 80px;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid rgba(234, 179, 8, 0.4);
+        }
+
+        .pattern-top-left .triangle-3 {
+            top: 40px;
+            left: 120px;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-right: 35px solid rgba(192, 132, 252, 0.4);
+        }
+
+        .pattern-top-left .triangle-4 {
+            top: 120px;
+            left: 20px;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid rgba(109, 40, 217, 0.4);
+        }
+
+        .pattern-top-left .triangle-5 {
+            top: 160px;
+            left: 100px;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 20px solid rgba(185, 28, 28, 0.6);
+        }
+
+        .pattern-top-left .triangle-6 {
+            top: 10px;
+            left: 180px;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 30px solid rgba(202, 138, 4, 0.6);
+        }
+
+        .pattern-top-left .triangle-7 {
+            top: 180px;
+            left: 180px;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-right: 28px solid rgba(126, 34, 206, 0.6);
+        }
+
+        .pattern-top-left .triangle-8 {
+            top: 70px;
+            left: 200px;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            border-left: 24px solid rgba(220, 38, 38, 0.5);
+        }
+
+        /* Répéter pour les autres groupes avec variations */
+        .pattern-top-right .triangle-1 {
+            top: 30px;
+            right: 40px;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 32px solid rgba(234, 179, 8, 0.4);
+        }
+
+        .pattern-top-right .triangle-2 {
+            top: 90px;
+            right: 90px;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-bottom: 28px solid rgba(109, 40, 217, 0.4);
+        }
+
+        .pattern-top-right .triangle-3 {
+            top: 50px;
+            right: 130px;
+            border-top: 18px solid transparent;
+            border-bottom: 18px solid transparent;
+            border-left: 32px solid rgba(192, 132, 252, 0.4);
+        }
+
+        .pattern-top-right .triangle-4 {
+            top: 130px;
+            right: 30px;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-right: 28px solid rgba(220, 38, 38, 0.4);
+        }
+
+        .pattern-top-right .triangle-5 {
+            top: 170px;
+            right: 110px;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 22px solid rgba(185, 28, 28, 0.6);
+        }
+
+        .pattern-top-right .triangle-6 {
+            top: 15px;
+            right: 190px;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 34px solid rgba(202, 138, 4, 0.6);
+        }
+
+        .pattern-top-right .triangle-7 {
+            top: 190px;
+            right: 190px;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 20px solid rgba(126, 34, 206, 0.6);
+        }
+
+        .pattern-top-right .triangle-8 {
+            top: 80px;
+            right: 210px;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-right: 26px solid rgba(234, 179, 8, 0.5);
+        }
+
+        /* Styles similaires pour les autres groupes */
+        .pattern-center-left .triangle-1,
+        .pattern-center-right .triangle-1,
+        .pattern-bottom-left .triangle-1,
+        .pattern-bottom-right .triangle-1 {
+            top: 20px;
+            left: 30px;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-bottom: 28px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .pattern-center-left .triangle-2,
+        .pattern-center-right .triangle-2,
+        .pattern-bottom-left .triangle-2,
+        .pattern-bottom-right .triangle-2 {
+            top: 80px;
+            left: 80px;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            border-right: 24px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .pattern-center-left .triangle-3,
+        .pattern-center-right .triangle-3,
+        .pattern-bottom-left .triangle-3,
+        .pattern-bottom-right .triangle-3 {
+            top: 40px;
+            left: 120px;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 20px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .pattern-center-left .triangle-4,
+        .pattern-center-right .triangle-4,
+        .pattern-bottom-left .triangle-4,
+        .pattern-bottom-right .triangle-4 {
+            top: 120px;
+            left: 20px;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 20px solid rgba(109, 40, 217, 0.3);
+        }
+
+        .pattern-bottom-left .triangle-5,
+        .pattern-bottom-right .triangle-5 {
+            top: 160px;
+            left: 100px;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 16px solid rgba(185, 28, 28, 0.4);
+        }
+
+        .pattern-bottom-left .triangle-6,
+        .pattern-bottom-right .triangle-6 {
+            top: 10px;
+            left: 180px;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 24px solid rgba(202, 138, 4, 0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+
+        }
+
+        .section-title h2 {
+             font-size: 3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #771568;
+
+        }
+         .section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: #9c4d9b;
+  border-radius: 2px;
+  animation: lineExpand 0.8s ease-out 0.3s backwards;
+}
+        .section-title p {
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .partners-container {
+            position: relative;
+            margin: 0 60px;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #8b4a8a;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-size: 1.2rem;
+            color: #8b4a8a;
+            box-shadow: 0 4px 15px rgba(139, 74, 138, 0.3);
+        }
+
+        .nav-arrow:hover {
+            background: #8b4a8a;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(139, 74, 138, 0.5);
+        }
+
+        .nav-arrow.left {
+            left: -30px;
+        }
+
+        .nav-arrow.right {
+            right: -30px;
+        }
+
+        .partners-scroll {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 40px 0;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(139, 74, 138, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .partners-track {
+            display: flex;
+            animation: autoScroll 30s linear infinite;
+            gap: 60px;
+            align-items: center;
+            width: calc(300px * 12 + 60px * 11); /* 12 cartes + 11 gaps */
+        }
+
+        .partner-card {
+            flex: 0 0 300px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .partner-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+.partner-logo img.logo-img {
+  width: 80px;        /* Ajuste selon tes besoins */
+  height: 80px;
+  object-fit: contain; /* ou cover selon le rendu que tu préfères */
+}
+
+       
+
+        .partner-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .partner-years {
+            font-size: 0.9rem;
+            color: #8b4a8a;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .partner-description {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        @keyframes autoScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 30px)); }
+        }
+
+        .partners-track:hover {
+            animation-play-state: paused;
+        }
+
+        .stats-section {
+            position: relative;
+            z-index: 2;
+            margin-top: 60px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -15px;
+        }
+
+        .col-md-3 {
+            flex: 0 0 25%;
+            max-width: 25%;
+            padding: 15px;
+        }
+
+        .col-sm-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.4);
+            border-color: #8b4a8a;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #8b4a8a;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #6a4169;
+            font-weight: 500;
+        }
+
+        .cta-section {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            margin-top: 60px;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #8b4a8a;
+            margin-bottom: 15px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            background: #fab903;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(139, 74, 138, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 74, 138, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .partner-card {
+                flex: 0 0 250px;
+            }
+            
+            .partners-track {
+                gap: 30px;
+                width: calc(250px * 12 + 30px * 11);
+            }
+
+            .partners-container {
+                margin: 0 30px;
+            }
+
+            .col-md-3 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .col-sm-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+
+            .pattern-group {
+                width: 150px !important;
+                height: 120px !important;
+            }
+            
+            .triangle {
+                transform: scale(0.7);
+            }
+
+            .cta-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .col-sm-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+.partner-exceptional {
+    flex: 0 0 100px; /* un peu plus large */
+    background: #63d9cb;
+    color: #4a2c00;
+    box-shadow: 0 15px 50px rgba(255, 179, 71, 0.7);
+    border: 2px solid #ffa500;
+    position: relative;
+    z-index: 5;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+
+.partner-exceptional .partner-logo.exceptional-logo {
+    background: radial-gradient(circle at center, #fff176, #fbc02d);
+    color: #a57c00;
+    font-size: 2.5rem;
+    box-shadow: 0 0 15px #fbc02d;
+}
+
+.partner-exceptional .exceptional-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #d48806;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px #d48806;
+}
+.partner-logo.exceptional-logo {
+    background: none; /* On enlève le dégradé ou couleur de fond */
+    box-shadow: none; /* Supprime l’ombre si besoin */
+    padding: 0;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+}
+
+.partner-logo.exceptional-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%; /* si tu veux un logo rond */
+    box-shadow: 0 0 15px rgba(251, 192, 45, 0.7); /* légère lueur */
+    background: white; /* optionnel, pour faire ressortir */
+}
+
+
+/* ===========================
+   Section Galerie avec Animations
+=========================== */
+/* Style de base */
+.galerie-section {
+  background: #f8d2f7;
+  padding: 5rem 0;
+  color: #333;
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.galerie-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 50%;
+  
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Animation d'entrée pour la section */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.galerie-section {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* En-tête */
+.galerie-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.galerie-title {
+  font-size: 3rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: #771568;
+  position: relative;
+  display: inline-block;
+  animation: titleBounce 1s ease;
+}
+
+@keyframes titleBounce {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.galerie-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: #9c4d9b;
+  border-radius: 2px;
+  animation: lineExpand 0.8s ease-out 0.3s backwards;
+}
+
+@keyframes lineExpand {
+  from { width: 0; opacity: 0; }
+  to { width: 80px; opacity: 1; }
+}
+
+.galerie-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #6d3b6d;
+  font-weight: 500;
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.galerie-description {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: #555;
+  animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Carousel avec animations */
+.galerie-carousel {
+  margin-bottom: 4rem;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation: carouselEntrance 1s ease-out 0.5s backwards;
+}
+
+@keyframes carouselEntrance {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.galerie-carousel:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-inner {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.carousel-item {
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carousel-item:hover img {
+  transform: scale(1.05);
+}
+
+.carousel-caption {
+  background: rgba(74, 44, 109, 0.85);
+  padding: 1.5rem;
+  border-radius: 10px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: captionFadeIn 0.6s ease-out 1s forwards;
+}
+
+@keyframes captionFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.carousel-caption h5 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  transform: translateY(10px);
+  opacity: 0;
+  animation: textFadeIn 0.5s ease-out 1.2s forwards;
+}
+
+.carousel-caption p {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0;
+  transform: translateY(10px);
+  opacity: 0;
+  animation: textFadeIn 0.5s ease-out 1.4s forwards;
+}
+
+@keyframes textFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.carousel-indicators {
+  animation: fadeIn 0.8s ease-out 1s backwards;
+}
+
+.carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 5px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators button:hover {
+  transform: scale(1.2);
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.carousel-indicators .active {
+  background-color: #fff;
+  transform: scale(1.2);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .galerie-section {
+    padding: 3rem 0;
+  }
+  
+  .galerie-title {
+    font-size: 2rem;
+  }
+  
+  .galerie-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .galerie-description {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .carousel-item img {
+    height: 350px;
+  }
+  
+  .carousel-caption {
+    padding: 1rem;
+    bottom: 15px;
+    width: 90%;
+  }
+  
+  .carousel-caption h5 {
+    font-size: 1.2rem;
+  }
+  
+  .carousel-caption p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===========================
+   Section Produits
+=========================== */
+
+.produits-section {
+  background: #f8d2f7;
+  padding: 4rem 0;
+  color: var(--text-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.produits-section .section-title {
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #771568;
+  
+}
+
+.produits-section .section-description {
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #555;
+}
+
+.produit-card {
+  border: none;
+  border-radius: 1rem;
+  background: rgba(255, 240, 245, 0.95);
+  color: #333;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  height: 100%;
+}
+
+.produit-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.produit-card .card-icon {
+  font-size: 3rem;
+  color: #e32216;
+}
+
+.produit-card .btn {
+  background: #e32216;
+  border: none;
+  border-radius: 2rem;
+  color: #fff;
+  transition: all 0.3s ease;
+  padding: 8px 20px;
+}
+
+.produit-card .btn:hover {
+  background: #fab903;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Conteneur des motifs */
+.pattern-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Groupes de motifs */
+.pattern-group {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+}
+
+.pattern-top-left {
+  top: 20px;
+  left: 30px;
+}
+
+.pattern-top-right {
+  top: 20px;
+  right: 30px;
+}
+
+.pattern-bottom-left {
+  bottom: 20px;
+  left: 30px;
+}
+
+.pattern-bottom-right {
+  bottom: 20px;
+  right: 30px;
+}
+
+/* Triangles */
+.triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0.6;
+}
+
+/* Triangles pleins (violets) */
+.triangle-1 {
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 20px solid #e32216;
+  top: 20px;
+  left: 20px;
+}
+
+.triangle-2 {
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 16px solid #8B4B9E;
+  top: 50px;
+  left: 60px;
+}
+
+.triangle-3 {
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 24px solid #8B4B9E;
+  top: 80px;
+  left: 10px;
+}
+
+/* Triangles en contour (oranges) */
+.triangle-4 {
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 14px solid #FF9F4A;
+  top: 10px;
+  left: 80px;
+}
+
+.triangle-5 {
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 12px solid #FF9F4A;
+  top: 70px;
+  left: 90px;
+}
+
+.triangle-6 {
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 18px solid #FF9F4A;
+  top: 100px;
+  left: 50px;
+}
+.triangle-7 {
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 18px solid #FF9F4A;
+  top: 100px;
+  left: 50px;
+}
+
+/* Animations pour les triangles */
+@keyframes floatTriangle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(-4px) rotate(-1deg); }
+}
+
+@keyframes rotateTriangle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.triangle-1 {
+  animation: floatTriangle 5s ease-in-out infinite;
+}
+
+.triangle-2 {
+  animation: floatTriangle 4s ease-in-out infinite 0.5s;
+}
+
+.triangle-3 {
+  animation: rotateTriangle 6s ease-in-out infinite 1s;
+}
+
+.triangle-4 {
+  animation: floatTriangle 4.5s ease-in-out infinite 1.5s;
+}
+
+.triangle-5 {
+  animation: floatTriangle 3.8s ease-in-out infinite 2s;
+}
+
+.triangle-6 {
+  animation: rotateTriangle 5.5s ease-in-out infinite 2.5s;
+}
+.triangle-7 {
+  animation: rotateTriangle 5.5s ease-in-out infinite 2.5s;
+}
+/* Responsive */
+@media (max-width: 992px) {
+  .pattern-group {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .triangle {
+    transform: scale(0.8);
+  }
+  
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .pattern-group {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .triangle {
+    transform: scale(0.6);
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .produits-section {
+    padding: 3rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .pattern-group {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .triangle {
+    transform: scale(0.4);
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .produit-card .card-icon {
+    font-size: 2.5rem;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+
+
+/******************
+  Section À Propos 
+  ******************/
+  
+.about-section {
+    background: #f8d2f7;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+   
+}
+
+/* Badge de section */
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(45deg, var(--primary-color), #8e5ec6);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+}
+
+.section-badge i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Titre principal */
+.about-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #0081cc;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.about-title .highlight {
+    color: var(#e32216);
+    position: relative;
+}
+
+.about-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #e32216;
+    border-radius: 2px;
+}
+
+/* Description */
+.about-description {
+    font-size: 1.2rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 90%;
+}
+
+/* Features */
+.about-features {
+    margin-bottom: 2.5rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0081cc;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, var(--primary-color), #8e5ec6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.feature-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.feature-content h4 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color:  #e32216;
+    margin-bottom: 0.5rem;
+}
+
+.feature-content p {
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+}
+
+
+
+
+
+/* Actions */
+.about-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+    border-radius: 50px;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(111, 66, 193, 0.3);
+}
+
+/* Section visuelle */
+.about-visual {
+    position: relative;
+    height: 500px;
+    margin-left: 2rem;
+}
+
+.visual-card {
+    position: absolute;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.visual-card:hover {
+   /* transform: translateY(-5px);*/
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Carte principale */
+.main-card {
+    width: 300px;
+    height: 220px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.card-header {
+    background: linear-gradient(45deg, var(--primary-color), #8e5ec6);
+    color: white;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.card-header i {
+    margin-right: 0.5rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.progress-item {
+    margin-bottom: 1rem;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 4px;
+    /*transition: width 2s ease;*/
+}
+
+/* Carte secondaire */
+.secondary-card {
+    width: 180px;
+    height: 100px;
+    top: 20%;
+    right: 10%;
+    z-index: 2;
+    background: linear-gradient(45deg, var(--accent-color), #ffdb4a);
+}
+
+.stat-mini {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    color: white;
+}
+
+.stat-mini .stat-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* Carte tertiaire */
+.tertiary-card {
+    width: 160px;
+    height: 80px;
+    bottom: 15%;
+    left: 5%;
+    z-index: 2;
+    background: #e32216;
+}
+
+.achievement-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+}
+
+.achievement-badge i {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Éléments flottants */
+.floating-element {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    animation: float 6s ease-in-out infinite;
+    will-change: transform; /* Optimise les performances */
+    transform: translateZ(0); /* Autre optimisation */
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateZ(0);
+    }
+    50% {
+        transform: translateY(-20px) translateZ(0); /* Limitez la distance de flottement */
+    }
+}
+.element-1 {
+    background: #fab903;
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.element-2 {
+    background: #e32216;
+    bottom: 20%;
+    right: 20%;
+    animation-delay: -2s;
+}
+
+.element-3 {
+    background: linear-gradient(45deg, var(--accent-color), #ffdb4a);
+    top: 30%;
+    right: 5%;
+    animation-delay: -4s;
+}
+
+/* Section valeurs */
+.values-section {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: rgba(255, 240, 245, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 3rem;
+}
+
+.values-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0081cc;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.values-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+.value-card {
+    text-align: center;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+}
+
+.value-icon {
+    width: 80px;
+    height: 80px;
+    background: #fab903;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover .value-icon {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(111, 66, 193, 0.3);
+}
+
+.value-card h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #771568;
+    margin-bottom: 1rem;
+}
+
+.value-card p {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .about-visual {
+        margin-left: 0;
+        margin-top: 3rem;
+        height: 400px;
+    }
+    
+    .main-card {
+        width: 250px;
+        height: 180px;
+    }
+    
+    .secondary-card {
+        width: 150px;
+        height: 80px;
+    }
+    
+    .tertiary-card {
+        width: 140px;
+        height: 70px;
+    }
+    
+    .about-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-title {
+        font-size: 2rem;
+    }
+    
+    .about-description {
+        font-size: 1.1rem;
+        max-width: 100%;
+    }
+    
+    .feature-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .feature-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .about-actions {
+        justify-content: center;
+    }
+    
+    .about-visual {
+        height: 300px;
+    }
+    
+    .main-card {
+        width: 200px;
+        height: 150px;
+    }
+    
+    .secondary-card {
+        width: 120px;
+        height: 60px;
+    }
+    
+    .tertiary-card {
+        width: 100px;
+        height: 50px;
+    }
+    
+    .floating-element {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+    
+    .values-title {
+        font-size: 2rem;
+    }
+    
+    .value-card {
+        padding: 1.5rem;
+    }
+    
+    .value-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-section {
+        padding: 60px 0;
+    }
+    
+    .about-title {
+        font-size: 1.8rem;
+    }
+
+    
+    .about-description {
+        font-size: 1rem;
+    }
+    
+    .feature-item {
+        padding: 1rem;
+    }
+    
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .feature-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .about-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-primary,
+    .btn-outline-primary {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .values-section {
+        padding: 2rem 1rem;
+    }
+    
+    .values-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animations supplémentaires */
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.about-content {
+    animation: slideInFromLeft 0.8s ease-out;
+}
+
+.about-visual {
+    animation: slideInFromRight 0.8s ease-out;
+}
+
+/* Effet de pulsation pour les éléments flottants */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.floating-element:hover {
+    animation: pulse 1s ease-in-out;
+}
+
+/* Effet de soulignement décoratif */
+    .director-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px; /* Longueur du trait */
+        height: 3px; /* Epaisseur du trait */
+        background: linear-gradient(90deg, #3498db, #2ecc71); /* Dégradé de couleur */
+        border-radius: 3px; /* Coins arrondis */
+    }
+
+    /* Option : Animation au survol */
+    .director-title:hover::after {
+        width: 100%; /* Le trait s'étend sur toute la largeur */
+        transition: width 0.3s ease-in-out; /* Animation fluide */
+    }
+
+   .section-title  {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #0081cc;
+    margin-bottom: 1rem;
+}
+
+    .timeline-content h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fab903;
+    margin-bottom: 1rem;
+}
+
+
+/* ===========================
+   SECTION ÉQUIPE - STYLES
+=========================== */
+
+/******* equipe************/
+
+
+/* Variables CSS */
+       :root {
+    --primary-color: #771568;  /* Violet foncé - contraste avec le fond */
+    --secondary-color: #e32216;   /* Rouge vif - pour les accents */
+    --accent-color: #fab903;     /* Jaune - pour les éléments importants */
+    --dark-color: #4a0d42;       /* Violet plus sombre pour le texte */
+    --light-color: #f8d2f7;      /* La couleur de fond */
+    --gray-color: #8a5a88;       /* Violet grisé pour les textes secondaires */
+    --white: #ffffff;
+    
+    /* Couleurs des départements */
+    --finance-color: #10b981;
+    --production-color: #f59e0b;
+    --marketing-color: #e32216;  /* Utilisation du rouge du logo */
+    --it-color: #3b82f6;
+    
+    /* Dégradés */
+    --gradient-primary: linear-gradient(135deg, #771568 0%, #4a0d42 100%);
+    --gradient-finance: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --gradient-production: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --gradient-marketing: linear-gradient(135deg, #e32216 0%, #b31912 100%);
+    --gradient-it: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    
+    /* Ombres */
+    --shadow-light: 0 4px 6px -1px rgba(119, 21, 104, 0.1);
+    --shadow-medium: 0 10px 15px -3px rgba(119, 21, 104, 0.1);
+    --shadow-heavy: 0 20px 25px -5px rgba(119, 21, 104, 0.1);
+}
+
+/* Section Équipe */
+.team-section {
+    background: var(--light-color); /* Utilisation du fond rose clair */
+}
+
+.team-section::before {
+    background: var(--light-color);
+}
+
+/* Titres */
+.team-title {
+    color: var(--primary-color); /* Violet foncé pour le titre */
+}
+
+.text-gradient {
+    background: var(--gradient-primary);
+}
+
+.team-subtitle {
+    color: var(--gray-color); /* Texte secondaire en violet grisé */
+}
+
+/* Rectangles */
+.team-rectangle {
+    background: var(--white);
+    border: 2px solid rgba(119, 21, 104, 0.1); /* Bordure subtile violette */
+}
+
+/* Rectangle directeur */
+.director-rectangle {
+    background: linear-gradient(135deg, rgba(119, 21, 104, 0.05) 0%, rgba(74, 13, 66, 0.05) 100%);
+    border: 2px solid rgba(119, 21, 104, 0.15);
+}
+
+.director-rectangle::before {
+    background: var(--gradient-primary);
+}
+
+.director-rectangle .member-role {
+    color: var(--primary-color); /* Violet pour le rôle */
+}
+
+/* Triangles décoratifs */
+.triangle-1 { border-bottom-color: var(--primary-color); }
+.triangle-2 { border-bottom-color: var(--secondary-color); }
+.triangle-3 { border-bottom-color: var(--accent-color); }
+.triangle-4 { border-bottom-color: var(--finance-color); }
+.triangle-5 { border-bottom-color: var(--production-color); }
+.triangle-6 { border-bottom-color: var(--marketing-color); }
+.triangle-7 { border-bottom-color: var(--it-color); }
+.triangle-8 { border-bottom-color: var(--gray-color); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background: var(--light-color);
+        }
+
+        /* Section Équipe */
+        .team-section {
+            background: #771568;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:#f8d2f7;
+
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Motifs décoratifs */
+        .pattern-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pattern-group {
+            position: absolute;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Triangles de différentes tailles */
+        .triangle-1 {
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 26px solid var(--primary-color);
+            animation-delay: 0s;
+        }
+
+        .triangle-2 {
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 17px solid var(--secondary-color);
+            animation-delay: 0.5s;
+        }
+
+        .triangle-3 {
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 14px solid var(--accent-color);
+            animation-delay: 1s;
+        }
+
+        .triangle-4 {
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 21px solid var(--finance-color);
+            animation-delay: 1.5s;
+        }
+
+        .triangle-5 {
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid var(--production-color);
+            animation-delay: 2s;
+        }
+
+        .triangle-6 {
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 16px solid var(--marketing-color);
+            animation-delay: 2.5s;
+        }
+
+        .triangle-7 {
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-bottom: 19px solid var(--it-color);
+            animation-delay: 3s;
+        }
+
+        .triangle-8 {
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 12px solid var(--gray-color);
+            animation-delay: 3.5s;
+        }
+
+        /* Positions des groupes de motifs */
+        .pattern-top-left {
+            top: 10%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+        }
+
+        .pattern-top-right {
+            top: 15%;
+            right: 5%;
+            width: 200px;
+            height: 200px;
+        }
+
+        .pattern-center-left {
+            top: 45%;
+            left: 2%;
+            width: 150px;
+            height: 150px;
+        }
+
+        .pattern-center-right {
+            top: 50%;
+            right: 2%;
+            width: 150px;
+            height: 150px;
+        }
+
+        .pattern-bottom-left {
+            bottom: 10%;
+            left: 8%;
+            width: 180px;
+            height: 180px;
+        }
+
+        .pattern-bottom-right {
+            bottom: 15%;
+            right: 8%;
+            width: 180px;
+            height: 180px;
+        }
+
+        /* Positionnement des triangles dans chaque groupe */
+        .pattern-top-left .triangle-1 { top: 20px; left: 50px; }
+        .pattern-top-left .triangle-2 { top: 80px; left: 20px; }
+        .pattern-top-left .triangle-3 { top: 60px; left: 120px; }
+        .pattern-top-left .triangle-4 { top: 140px; left: 80px; }
+        .pattern-top-left .triangle-5 { top: 30px; left: 150px; }
+        .pattern-top-left .triangle-6 { top: 100px; left: 160px; }
+        .pattern-top-left .triangle-7 { top: 160px; left: 30px; }
+        .pattern-top-left .triangle-8 { top: 180px; left: 140px; }
+
+        .pattern-top-right .triangle-1 { top: 40px; right: 60px; }
+        .pattern-top-right .triangle-2 { top: 20px; right: 120px; }
+        .pattern-top-right .triangle-3 { top: 100px; right: 40px; }
+        .pattern-top-right .triangle-4 { top: 80px; right: 140px; }
+        .pattern-top-right .triangle-5 { top: 160px; right: 100px; }
+        .pattern-top-right .triangle-6 { top: 140px; right: 20px; }
+        .pattern-top-right .triangle-7 { top: 60px; right: 80px; }
+        .pattern-top-right .triangle-8 { top: 120px; right: 160px; }
+
+        .pattern-center-left .triangle-1 { top: 30px; left: 40px; }
+        .pattern-center-left .triangle-2 { top: 80px; left: 20px; }
+        .pattern-center-left .triangle-3 { top: 60px; left: 100px; }
+        .pattern-center-left .triangle-4 { top: 120px; left: 60px; }
+
+        .pattern-center-right .triangle-1 { top: 20px; right: 50px; }
+        .pattern-center-right .triangle-2 { top: 70px; right: 20px; }
+        .pattern-center-right .triangle-3 { top: 50px; right: 90px; }
+        .pattern-center-right .triangle-4 { top: 110px; right: 70px; }
+
+        .pattern-bottom-left .triangle-1 { bottom: 60px; left: 30px; }
+        .pattern-bottom-left .triangle-2 { bottom: 120px; left: 80px; }
+        .pattern-bottom-left .triangle-3 { bottom: 80px; left: 140px; }
+        .pattern-bottom-left .triangle-4 { bottom: 40px; left: 100px; }
+        .pattern-bottom-left .triangle-5 { bottom: 140px; left: 40px; }
+        .pattern-bottom-left .triangle-6 { bottom: 20px; left: 160px; }
+
+        .pattern-bottom-right .triangle-1 { bottom: 80px; right: 50px; }
+        .pattern-bottom-right .triangle-2 { bottom: 40px; right: 120px; }
+        .pattern-bottom-right .triangle-3 { bottom: 120px; right: 30px; }
+        .pattern-bottom-right .triangle-4 { bottom: 60px; right: 140px; }
+        .pattern-bottom-right .triangle-5 { bottom: 20px; right: 80px; }
+        .pattern-bottom-right .triangle-6 { bottom: 140px; right: 100px; }
+
+        /* Animation flottante */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Header */
+        .team-title {
+            font-size: 3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #771568;
+        }
+
+        .text-gradient {
+            background: #771568;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .team-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .title-separator {
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            margin: 0 auto;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .title-separator::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 0;
+            width: 120px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            opacity: 0.3;
+        }
+
+        /* Rectangle de base */
+        .team-rectangle {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .team-rectangle:hover {
+            box-shadow: var(--shadow-heavy);
+            transform: translateY(-5px);
+        }
+
+        /* Rectangle du directeur */
+        .director-rectangle {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            padding: 2rem;
+        }
+
+        .director-rectangle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+
+        .director-rectangle .rectangle-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .director-rectangle .member-image-container {
+            flex-shrink: 0;
+        }
+
+        .director-rectangle .member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px ;
+            
+        }
+
+        .director-rectangle .member-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .director-rectangle .member-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .director-rectangle .member-role {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .director-rectangle .member-description {
+            color: var(--gray-color);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* Rectangles des équipes */
+        .left-rectangle {
+            margin-left: 0;
+            margin-right: auto;
+            max-width: 800px;
+        }
+
+        .right-rectangle {
+            margin-left: auto;
+            margin-right: 0;
+            max-width: 800px;
+        }
+
+        /* En-tête des rectangles d'équipe */
+        .rectangle-header {
+            padding: 1.5rem 2rem;
+            position: relative;
+        }
+
+        .team-group-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .team-group-title i {
+            font-size: 1.2rem;
+        }
+
+        /* Contenu des rectangles */
+        .rectangle-content {
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .team-members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .team-member-item {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .team-member-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .team-member-item .member-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px ;
+            box-shadow: var(--shadow-light);
+            object-position: center top; 
+        }
+
+        .team-member-item .member-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .team-member-item .member-role {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin: 0;
+        }
+
+        /* Couleurs spécifiques aux équipes */
+         .team-team .rectangle-header {
+            background:  #fab903;
+        }
+
+        .finance-team .team-member-item .member-image {
+            border-color: var(--finance-color);
+        }
+        .finance-team .rectangle-header {
+            background: #e32216;
+        }
+
+        .finance-team .team-member-item .member-image {
+            border-color: var(--finance-color);
+        }
+
+        .production-team .rectangle-header {
+            background: #fab903;
+        }
+
+        .production-team .team-member-item .member-image {
+            border-color: var(--production-color);
+        }
+
+        .marketing-team .rectangle-header {
+            background:  #e32216;
+        }
+
+        .marketing-team .team-member-item .member-image {
+            border-color: var(--marketing-color);
+        }
+
+        .it-team .rectangle-header {
+            background: #fab903;
+        }
+
+        .it-team .team-member-item .member-image {
+            border-color: var(--it-color);
+        }
+
+        /* Liens sociaux pour le directeur */
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+            color: var(--white);
+        }
+
+        /* Effets de survol pour les rectangles */
+        .team-rectangle::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .team-rectangle:hover::after {
+            left: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .left-rectangle,
+            .right-rectangle {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 100%;
+            }
+            
+            .team-members-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1rem;
+            }
+
+            .pattern-group {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .team-title {
+                font-size: 2.2rem;
+            }
+            
+            .team-subtitle {
+                font-size: 1rem;
+            }
+            
+            .director-rectangle .rectangle-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .director-rectangle .member-info {
+                min-width: auto;
+            }
+            
+            .rectangle-header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .rectangle-content {
+                padding: 1.5rem;
+            }
+            
+            .team-group-title {
+                font-size: 1.3rem;
+            }
+            
+            .team-members-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .team-title {
+                font-size: 1.8rem;
+            }
+            
+            .director-rectangle {
+                padding: 1.5rem;
+            }
+            
+            .director-rectangle .member-image {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .director-rectangle .member-name {
+                font-size: 1.5rem;
+            }
+            
+            .director-rectangle .member-role {
+                font-size: 1rem;
+            }
+            
+            .team-members-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rectangle-header {
+                padding: 1rem;
+            }
+            
+            .rectangle-content {
+                padding: 1rem;
+            }
+        }
+
+
+
+        .zigzag-animation {
+    position: relative;
+    overflow: hidden;
+}
+
+.zigzag-animation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: zigzag 3s linear infinite;
+}
+
+@keyframes zigzag {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .team-members-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .team-members-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .team-members-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Nouveaux styles pour centrer les membres */
+.team-members-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.team-members-count-1 {
+    display: flex;
+    justify-content: center;
+    grid-template-columns: unset;
+}
+
+.team-members-count-1 .team-member-item {
+    width: 50%; /* Largeur réduite pour un seul membre */
+    max-width: 250px; /* Largeur maximale */
+}
+
+.team-members-count-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    max-width: 600px; /* Limite la largeur pour 2 membres */
+    margin: 0 auto; /* Centre la grille */
+}
+.team-members-count-3 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    max-width: 600px; /* Limite la largeur pour 2 membres */
+    margin: 0 auto; /* Centre la grille */
+}
+/* Ajustements responsive */
+@media (max-width: 992px) {
+    .team-members-grid:not(.team-members-count-1):not(.team-members-count-2) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .team-members-grid:not(.team-members-count-1):not(.team-members-count-2) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .team-members-count-2 {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .team-members-grid:not(.team-members-count-1) {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-members-count-1 .team-member-item {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* ===========================
+   Section Contact - Version améliorée
+=========================== */
+/* Variables CSS */
+:root {
+    --primary-yellow: #fab903;
+    --primary-yellow-light: #f1c40f;
+    --primary-yellow-dark: #e6a602;
+    --text-violet: #771568;
+    --transition-speed: 0.3s;
+    --hover-transform: translateY(-5px);
+    --border-radius: 0.375rem;
+}
+
+/* Classes utilitaires de couleurs */
+.text-primary-yellow {
+    color: var(--primary-yellow) !important;
+}
+
+.text-violet {
+    color: var(--text-violet) !important;
+}
+
+/* Section Contact */
+.contact-section {
+    background: #f8d2f7;
+    position: relative;
+}
+
+.contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Conteneur d'informations de contact */
+.contact-info-container {
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(33, 37, 41, 0.8) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-info-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(250, 185, 3, 0.05) 0%, transparent 70%);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* Conteneur de carte */
+.contact-map-container {
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-map-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 0%, rgba(250, 185, 3, 0.1) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.contact-map-container:hover::before {
+    opacity: 1;
+}
+
+.contact-map-container:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations pour les icônes */
+.icon-hover {
+    color: var(--primary-yellow);
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    display: inline-block;
+}
+
+.icon-hover:hover {
+    color: var(--primary-yellow-light);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.icon-hover::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(250, 185, 3, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all var(--transition-speed) ease;
+    z-index: -1;
+}
+
+.icon-hover:hover::after {
+    width: 40px;
+    height: 40px;
+}
+
+/* Animations pour les titres */
+.title-hover {
+    color: var(--primary-yellow);
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    display: inline-block;
+}
+
+.title-hover:hover {
+    color: var(--primary-yellow-light);
+    transform: translateX(5px);
+}
+
+.title-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-yellow), var(--primary-yellow-light));
+    transition: width var(--transition-speed) ease;
+}
+
+.title-hover:hover::after {
+    width: 100%;
+}
+
+/* Liens avec effet hover */
+.link-hover {
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    text-decoration: none !important;
+}
+
+.link-hover:hover {
+    color: var(--primary-yellow) !important;
+    text-shadow: 0 0 8px rgba(250, 185, 3, 0.5);
+}
+
+.link-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    right: -2px;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(250, 185, 3, 0.1), transparent);
+    border-radius: var(--border-radius);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    z-index: -1;
+}
+
+.link-hover:hover::before {
+    opacity: 1;
+}
+
+/* Cartes avec effet hover */
+.card-hover {
+    transition: all var(--transition-speed) ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(250, 185, 3, 0.1), transparent);
+    transition: left var(--transition-speed) ease;
+}
+
+.card-hover:hover {
+    transform: var(--hover-transform);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(250, 185, 3, 0.3);
+}
+
+.card-hover:hover::before {
+    left: 100%;
+}
+
+/* Effet hover général */
+.hover-effect {
+    transition: all var(--transition-speed) ease;
+}
+
+.hover-effect:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Éléments de contact */
+.contact-item {
+    position: relative;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    transition: all var(--transition-speed) ease;
+}
+
+.contact-item:hover {
+    background: rgba(250, 185, 3, 0.05);
+    transform: translateX(5px);
+    
+}
+
+.contact-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: rgba(255, 240, 245, 0.95);
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.contact-item:hover::before {
+    opacity: 1;
+}
+
+/* Animations d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-info-container {
+        margin-top: 2rem;
+    }
+    
+    .contact-map-container {
+        min-height: 300px;
+    }
+    
+    .hover-effect:hover {
+        transform: scale(1.01);
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Focus pour l'accessibilité */
+.link-hover:focus,
+.card-hover:focus {
+    outline: 2px solid var(--primary-yellow);
+    outline-offset: 2px;
+}
+
+/* Amélioration du contraste */
+@media (prefers-contrast: high) {
+    .text-primary-yellow {
+        color: var(--primary-yellow-dark) !important;
+    }
+    
+    .contact-info-container {
+        background: rgba(0, 0, 0, 0.9) !important;
+        border: 2px solid var(--primary-yellow);
+    }
+}
+
+
+
+
+
+
+/*******neeew foooterrr******/
+
+.footer-section {
+  background: linear-gradient(135deg, rgba(255, 240, 245, 0.98) 0%, rgba(249, 230, 240, 0.95) 100%);
+  color: #333;
+  padding: 40px 0 20px; /* Espacement global réduit */
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 -5px 30px rgba(119, 21, 104, 0.08);
+}
+
+.footer-section::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px; /* Épaisseur réduite */
+  
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.footer-brand-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 15px; /* Réduit de 25px */
+}
+
+.footer-brand {
+  font-size: 1.2rem; /* Légèrement réduit */
+  font-weight: 700;
+  color: #771568;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+  letter-spacing: 0.5px;
+}
+
+.footer-brand-underline {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 10px; /* Réduit de 12px */
+  background: rgba(119, 21, 104, 0.15);
+  z-index: 0;
+  transform: skewY(-2deg);
+  border-radius: 3px;
+}
+
+.footer-slogan {
+  color: #5d5d5d;
+  font-size: 1.1rem; /* Légèrement réduit */
+  line-height: 1.6; /* Réduit de 1.7 */
+  margin: 0 auto 20px; /* Réduit de 40px */
+  max-width: 600px;
+  position: relative;
+  padding: 0 20px;
+}
+
+.footer-slogan::after {
+  content: "";
+  display: block;
+  width: 40px; /* Réduit de 50px */
+  height: 2px;
+  background: linear-gradient(90deg, #771568, #e32216);
+  margin: 15px auto 0; /* Réduit de 25px */
+  opacity: 0.7;
+}
+
+.footer-copyright {
+  color: #777;
+  font-size: 0.85rem; /* Légèrement réduit */
+  position: relative;
+  padding-top: 15px; /* Réduit de 25px */
+}
+
+.copyright-border {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px; /* Réduit de 100px */
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #771568, transparent);
+}
+
+/* Effet au survol */
+.footer-brand:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-section {
+    padding: 30px 0 15px; /* Espacement réduit */
+  }
+  
+  .footer-brand {
+    font-size: 1.6rem; /* Réduit de 1.8rem */
+  }
+  
+  .footer-brand-underline {
+    height: 6px; /* Réduit de 8px */
+    bottom: 3px;
+  }
+  
+  .footer-slogan {
+    margin-bottom: 15px; /* Ajustement */
+    font-size: 1rem;
+  }
+
+  .footer-copyright {
+    padding-top: 10px; /* Réduit de 15px */
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-brand {
+    font-size: 1.3rem; /* Réduit de 1.5rem */
+  }
+  
+  .footer-slogan {
+    font-size: 0.9rem; /* Réduit de 0.95rem */
+    margin-bottom: 10px;
+  }
+  
+  .footer-copyright {
+    font-size: 0.75rem; /* Réduit de 0.8rem */
+  }
+}
+/*********** Section Pioneer Styles ***************/
+    .premium-section {
+      background-color: #f8d2f7;
+      padding: 60px 20px;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-section .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .premium-section .title {
+      font-size: 2.5rem;
+      font-weight: 500;
+      color:  #771568;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .premium-section .title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color:  #771568;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .mb-4 {
+      margin-bottom: 30px;
+    }
+
+    .service-card {
+      background: linear-gradient(to bottom, #ffc107, #fbc02d);
+      color: #4a0c36;
+      padding: 25px 20px;
+      border-radius: 60px 0 20px 0;
+      width: 100%;
+      max-width: 300px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .service-header {
+      font-weight: 700;
+      background: rgba(255, 240, 245, 0.95); 
+      padding: 15px 17px;
+      border-radius: 20px 0 20px 0;
+      color: #771456;
+      display: inline-block;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-button {
+      margin-top: 50px;
+      background-color: #771456;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .contact-button:hover {
+      background-color: #4a0c36;
+    }
+
+    /* Bande verticale inclinée */
+    .agency-banner {
+      position: absolute;
+      top: 0;
+      right: -100px;
+      width: 100px;
+      height: 1000px;
+      background-color: #4a0c36;
+      transform: rotate(20deg);
+      transform-origin: top right;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .agency-text {
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    .agency-text .highlight {
+      color: #ffc107;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 767px) {
+      .service-card {
+        max-width: 90%;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .service-header {
+        text-align: center;
+        margin: 0 auto 15px;
+        display: block;
+      }
+    }
+
+.service-content {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.contact-button {
+  margin-top: 50px;
+  background-color: #771456;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.contact-button:hover {
+  background-color: #4a0c36;
+}
+
+/* Bande verticale spécifique à la section */
+.agency-banner {
+  position: absolute;
+  top: 0;
+  right: -100px; /* décalage vers la droite pour l'inclinaison */
+  width: 100px;
+  height: 1000px;
+  background-color: #4a0c36;
+  transform: rotate(20deg); /* inclinaison */
+  transform-origin: top right;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agency-text {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+.agency-text .highlight {
+  color: #ffc107;
+}
+
+.service-card {
+  background: linear-gradient(to bottom, #ffc107, #fbc02d);
+  color: #4a0c36;
+  padding: 25px 20px;
+  border-radius: 60px 0 20px 0;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  position: relative;
+  margin: 0 auto;
+  transition: transform 0.4s ease, box-shadow 0.4s ease; /* ➕ animation */
+  cursor: pointer;
+}
+
+/* ✅ Effet dynamique au survol */
+.service-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+/* ✅ Optionnel : texte animé légèrement aussi */
+.service-card:hover .service-header {
+  background-color: #fff3cd;
+  transition: background-color 0.3s;
+}
+
+/* ✅ Amélioration responsive pour mobile */
+@media (max-width: 767px) {
+  .service-card {
+    max-width: 90%;
+    text-align: center;
+    margin-bottom: 20px;
+    transform: none;
+  }
+
+  .service-card:hover {
+    transform: scale(1.02);
+  }
+}
+
+/*************************** section produit detaille ****************************/
+.products-section {
+      padding: 80px 30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    
+    .products-title {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 600;
+      background: #771568; 
+      background-clip: text;
+      margin-bottom: 20px;
+      color: #771568;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .products-subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: black;
+      margin-bottom: 60px;
+      font-weight: 300;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .product {
+      height: 280px; /* Réduit de 400px à 280px */
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      border-radius: 20px; /* Réduit de 25px à 20px */
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition plus rapide */
+      /*box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Ombre plus légère */
+    }
+    
+    .product::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%); /* Plus de contraste pour lisibilité */
+      transition: all 0.3s ease;
+    }
+    
+    .product:hover {
+      transform: translateY(-5px) scale(1.01); /* Effet plus subtil */
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .product:hover::before {
+      background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 100%);
+    }
+    
+    .product-content {
+      position: absolute;
+      padding: 20px; /* Réduit de 30px à 20px */
+      color: white;
+      z-index: 2;
+      width: calc(100% - 40px); /* Assure que le contenu ne dépasse pas */
+    }
+    
+    .product h3 {
+      font-size: 22px; /* Réduit de 28px à 22px */
+      margin-bottom: 12px; /* Réduit de 15px à 12px */
+      font-weight: 600; /* Réduit de 700 à 600 */
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7); /* Plus de contraste */
+      background: linear-gradient(45deg, #fff, #f0f0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2; /* Améliore l'espacement */
+    }
+    
+    .product ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    
+    .product ul li {
+      margin-bottom: 6px; /* Réduit de 8px à 6px */
+      font-weight: 400; /* Réduit de 500 à 400 */
+      font-size: 14px; /* Réduit de 16px à 14px */
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7); /* Plus de contraste */
+      position: relative;
+      padding-left: 18px; /* Réduit de 20px à 18px */
+      line-height: 1.3;
+    }
+    
+    .product ul li a {
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    
+    .product ul li a:hover {
+      color: #4ecdc4;
+      border-bottom: 1px solid #4ecdc4;
+      text-shadow: 0 0 8px rgba(78, 205, 196, 0.5);
+    }
+    
+    .product ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4ecdc4;
+      font-weight: bold;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+      font-size: 12px; /* Plus petit */
+    }
+    
+    
+/* Nouvelles images plus belles et simples */
+.product.auto {
+  background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1583&q=80');
+}
+
+.product.habitation {
+  background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+}
+
+.product.sante {
+  background-image: url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+}
+
+.product.loisirs {
+  background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1368&q=80');
+}
+
+.product.vie {
+  background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+}
+
+.product.credit {
+  background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');
+}
+
+.product.professionnelle {
+  background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+}
+
+.product.retraite {
+  background-image: url('https://images.unsplash.com/photo-1529310399831-ed472b81d589?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');
+}
+    
+    /* Animation de pulsation pour attirer l'attention 
+    @keyframes pulse {
+      0% { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+      50% { box-shadow: 0 15px 35px rgba(78, 205, 196, 0.2); }
+      100% { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    }
+    
+    .product:nth-child(even) {
+      animation: pulse 3s infinite;
+      animation-delay: 1s;
+    }*/
+    
+    /* Motifs géométriques animés contenus dans la section */
+    .geometric-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .triangle {
+      position: absolute;
+      width: 0;
+      height: 0;
+      opacity: 0.6;
+    }
+    
+    .triangle-1 {
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-bottom: 26px solid #ff9ff3;
+      animation: float1 8s ease-in-out infinite;
+    }
+    
+    .triangle-2 {
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 35px solid #f368e0;
+      animation: float2 10s ease-in-out infinite;
+    }
+    
+    .triangle-3 {
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 21px solid #ff6b9d;
+      animation: float3 6s ease-in-out infinite;
+    }
+    
+    .triangle-4 {
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-bottom: 31px solid #c44569;
+      animation: float4 9s ease-in-out infinite;
+    }
+    
+    .triangle-5 {
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 17px solid #f8b500;
+      animation: float5 7s ease-in-out infinite;
+    }
+    
+    .triangle-outline {
+      border: 2px solid #ff9ff3;
+      background: transparent;
+      width: 25px;
+      height: 25px;
+      transform: rotate(45deg);
+      animation: rotate 12s linear infinite;
+    }
+    
+    @keyframes float1 {
+      0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+      }
+      33% { 
+        transform: translateY(-20px) rotate(120deg); 
+      }
+      66% { 
+        transform: translateY(10px) rotate(240deg); 
+      }
+    }
+    
+    @keyframes float2 {
+      0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1); 
+      }
+      50% { 
+        transform: translateY(-30px) rotate(180deg) scale(1.2); 
+      }
+    }
+    
+    @keyframes float3 {
+      0%, 100% { 
+        transform: translateX(0px) rotate(0deg); 
+      }
+      50% { 
+        transform: translateX(25px) rotate(180deg); 
+      }
+    }
+    
+    @keyframes float4 {
+      0%, 100% { 
+        transform: translateY(0px) translateX(0px) rotate(0deg); 
+      }
+      25% { 
+        transform: translateY(-15px) translateX(15px) rotate(90deg); 
+      }
+      75% { 
+        transform: translateY(15px) translateX(-15px) rotate(270deg); 
+      }
+    }
+    
+    @keyframes float5 {
+      0%, 100% { 
+        transform: scale(1) rotate(0deg); 
+      }
+      50% { 
+        transform: scale(1.3) rotate(180deg); 
+      }
+    }
+    
+    @keyframes rotate {
+      from { 
+        transform: rotate(45deg); 
+      }
+      to { 
+        transform: rotate(405deg); 
+      }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .products-title {
+        font-size: 36px;
+      }
+      
+      .products-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .product {
+        height: 240px; /* Plus petit sur mobile */
+      }
+      
+      .product h3 {
+        font-size: 20px;
+      }
+      
+      .product ul li {
+        font-size: 13px;
+      }
+      
+      .product-content {
+        padding: 15px;
+      }
+      
+      .triangle, .triangle-outline {
+        opacity: 0.3;
+      }
+    }
+    
+    /* Effet de survol avancé */
+    .product::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+    
+    .product:hover::after {
+      opacity: 1;
+    }
+    
+
+/**************************** Styles spécifiques à la section Assurance Santé ***************************/
+        #assurance-sante-section {
+            --sante-primary: #771568;
+            --sante-secondary: #ba55d3;
+            --sante-accent: #ff6b6b;
+            --sante-light-bg: #f8d2f7;
+            --sante-card-bg: rgba(255, 255, 255, 0.95);
+            
+            background: linear-gradient(135deg, #f8d2f7 0%, #e6c2e6 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #assurance-sante-section .sante-header {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(119, 21, 104, 0.8), rgba(119, 21, 104, 0.6)), 
+                        url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        #assurance-sante-section .sante-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(119, 21, 104, 0.3), rgba(186, 85, 211, 0.2));
+            z-index: 1;
+        }
+        
+        #assurance-sante-section .sante-header-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        #assurance-sante-section .sante-main-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: santeTitleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes santeTitleGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            to { text-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        }
+        
+        #assurance-sante-section .sante-subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #assurance-sante-section .sante-promo-banner {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: santePulse 2s infinite;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        @keyframes santePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        #assurance-sante-section .sante-cards-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        #assurance-sante-section .sante-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 245, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        #assurance-sante-section .sante-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        #assurance-sante-section .sante-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 21, 104, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+        
+        #assurance-sante-section .sante-card:hover::before {
+            left: 100%;
+        }
+
+        #assurance-sante-section .sante-card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        #assurance-sante-section .sante-card-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--sante-primary);
+            margin-bottom: 10px;
+        }
+
+        #assurance-sante-section .sante-card-price {
+            font-size: 16px;
+            color: var(--sante-accent);
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        #assurance-sante-section .sante-card-content {
+            text-align: center;
+        }
+
+        #assurance-sante-section .sante-offer-description {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        #assurance-sante-section .sante-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        #assurance-sante-section .sante-feature-tag {
+            background: linear-gradient(45deg, var(--sante-primary), var(--sante-secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        #assurance-sante-section .sante-feature-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(119, 21, 104, 0.3);
+        }
+
+        #assurance-sante-section .sante-cta-section {
+            background: rgba(255, 214, 0, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px dashed #ffd600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #assurance-sante-section .sante-cta-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        #assurance-sante-section .sante-contact-info {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        #assurance-sante-section .sante-individuelle-card {
+            border-left: 5px solid #FFD700;
+        }
+
+        #assurance-sante-section .sante-etudiants-card {
+            border-left: 5px solid #FF6B6B;
+        }
+
+        #assurance-sante-section .sante-internationale-card {
+            border-left: 5px solid #8B4F8C;
+        }
+
+        #assurance-sante-section .sante-accident-card {
+            border-left: 5px solid #32CD32;
+        }
+
+        #assurance-sante-section .sante-contact-section {
+            background: linear-gradient(135deg, rgba(119, 21, 104, 0.9), rgba(186, 85, 211, 0.8));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 40px;
+        }
+
+        #assurance-sante-section .sante-contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #assurance-sante-section .sante-contact-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        #assurance-sante-section .sante-contact-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        #assurance-sante-section .sante-contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #assurance-sante-section .sante-main-title {
+                font-size: 42px;
+            }
+            
+            #assurance-sante-section .sante-subtitle {
+                font-size: 18px;
+            }
+            
+            #assurance-sante-section .sante-promo-banner {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+            
+            #assurance-sante-section .sante-cards-container {
+                padding: 0 15px;
+            }
+            
+            #assurance-sante-section .sante-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+            
+            #assurance-sante-section .sante-card-header h2 {
+                font-size: 24px;
+            }
+            
+            #assurance-sante-section .sante-offer-description {
+                font-size: 16px;
+            }
+            
+            #assurance-sante-section .sante-features-list {
+                gap: 10px;
+            }
+            
+            #assurance-sante-section .sante-feature-tag {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            #assurance-sante-section .sante-contact-section h2 {
+                font-size: 28px;
+            }
+            
+            #assurance-sante-section .sante-contact-section p {
+                font-size: 16px;
+            }
+        }
+
+
+
+  /************************ Styles spécifiques à la section Assurance Loisirs********************* */
+        #assurance-loisirs-section {
+            --loisirs-primary: #771568;
+            --loisirs-secondary: #ba55d3;
+            --loisirs-accent: #ff6b6b;
+            --loisirs-light-bg: #f8d2f7;
+            --loisirs-card-bg: rgba(255, 255, 255, 0.95);
+            
+            background: linear-gradient(135deg, #f8d2f7 0%, #e6c2e6 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #assurance-loisirs-section .loisirs-header {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(119, 21, 104, 0.8), rgba(119, 21, 104, 0.6)), 
+                        url('https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        #assurance-loisirs-section .loisirs-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(119, 21, 104, 0.3), rgba(186, 85, 211, 0.2));
+            z-index: 1;
+        }
+        
+        #assurance-loisirs-section .loisirs-header-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        #assurance-loisirs-section .loisirs-main-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: loisirsTitleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes loisirsTitleGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            to { text-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        }
+        
+        #assurance-loisirs-section .loisirs-subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #assurance-loisirs-section .loisirs-promo-banner {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: loisirsPulse 2s infinite;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        @keyframes loisirsPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        #assurance-loisirs-section .loisirs-cards-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        #assurance-loisirs-section .loisirs-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 245, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        #assurance-loisirs-section .loisirs-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        #assurance-loisirs-section .loisirs-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 21, 104, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+        
+        #assurance-loisirs-section .loisirs-card:hover::before {
+            left: 100%;
+        }
+
+        #assurance-loisirs-section .loisirs-card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        #assurance-loisirs-section .loisirs-card-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--loisirs-primary);
+            margin-bottom: 10px;
+        }
+
+        #assurance-loisirs-section .loisirs-card-price {
+            font-size: 16px;
+            color: var(--loisirs-accent);
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        #assurance-loisirs-section .loisirs-card-content {
+            text-align: center;
+        }
+
+        #assurance-loisirs-section .loisirs-offer-description {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        #assurance-loisirs-section .loisirs-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        #assurance-loisirs-section .loisirs-feature-tag {
+            background: linear-gradient(45deg, var(--loisirs-primary), var(--loisirs-secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        #assurance-loisirs-section .loisirs-feature-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(119, 21, 104, 0.3);
+        }
+
+        #assurance-loisirs-section .loisirs-cta-section {
+            background: rgba(255, 214, 0, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px dashed #ffd600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #assurance-loisirs-section .loisirs-cta-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        #assurance-loisirs-section .loisirs-contact-info {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        #assurance-loisirs-section .loisirs-voyage-card {
+            border-left: 5px solid #4CAF50;
+        }
+
+        #assurance-loisirs-section .loisirs-navis-card {
+            border-left: 5px solid #4682b4;
+        }
+
+        #assurance-loisirs-section .loisirs-sport-card {
+            border-left: 5px solid #ff6b6b;
+        }
+
+        #assurance-loisirs-section .loisirs-remise-card {
+            border-left: 5px solid #FFD700;
+        }
+
+        #assurance-loisirs-section .loisirs-advantages-section {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        #assurance-loisirs-section .loisirs-advantages-title {
+            text-align: center;
+            color: var(--loisirs-primary);
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        #assurance-loisirs-section .loisirs-advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        #assurance-loisirs-section .loisirs-advantage-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        #assurance-loisirs-section .loisirs-advantage-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        #assurance-loisirs-section .loisirs-advantage-icon {
+            font-size: 40px;
+            color: var(--loisirs-secondary);
+            margin-bottom: 15px;
+        }
+        
+        #assurance-loisirs-section .loisirs-advantage-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--loisirs-primary);
+        }
+        
+        #assurance-loisirs-section .loisirs-advantage-desc {
+            font-size: 15px;
+            color: #555;
+        }
+        
+        #assurance-loisirs-section .loisirs-contact-section {
+            background: linear-gradient(135deg, rgba(119, 21, 104, 0.9), rgba(186, 85, 211, 0.8));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 40px;
+        }
+
+        #assurance-loisirs-section .loisirs-contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #assurance-loisirs-section .loisirs-contact-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        #assurance-loisirs-section .loisirs-contact-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        #assurance-loisirs-section .loisirs-contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #assurance-loisirs-section .loisirs-main-title {
+                font-size: 42px;
+            }
+            
+            #assurance-loisirs-section .loisirs-subtitle {
+                font-size: 18px;
+            }
+            
+            #assurance-loisirs-section .loisirs-promo-banner {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+            
+            #assurance-loisirs-section .loisirs-cards-container {
+                padding: 0 15px;
+            }
+            
+            #assurance-loisirs-section .loisirs-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+            
+            #assurance-loisirs-section .loisirs-card-header h2 {
+                font-size: 24px;
+            }
+            
+            #assurance-loisirs-section .loisirs-offer-description {
+                font-size: 16px;
+            }
+            
+            #assurance-loisirs-section .loisirs-features-list {
+                gap: 10px;
+            }
+            
+            #assurance-loisirs-section .loisirs-feature-tag {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            #assurance-loisirs-section .loisirs-contact-section h2 {
+                font-size: 28px;
+            }
+            
+            #assurance-loisirs-section .loisirs-contact-section p {
+                font-size: 16px;
+            }
+            
+            #assurance-loisirs-section .loisirs-advantages-section {
+                padding: 25px 15px;
+            }
+        }
+
+
+
+
+
+
+
+         /* =========================assurance habitation------------------- */
+        .assurance-hero-section {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(119, 21, 104, 0.8), rgba(119, 21, 104, 0.6)), 
+                        url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .assurance-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(119, 21, 104, 0.3), rgba(186, 85, 211, 0.2));
+            z-index: 1;
+        }
+        
+        .assurance-hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .assurance-hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: assuranceHeroGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes assuranceHeroGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            to { text-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        }
+        
+        .assurance-hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .assurance-promo-banner {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: assurancePromoPulse 2s infinite;
+            margin-top: 20px;
+        }
+        
+        @keyframes assurancePromoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ========================= */
+        /* SECTION 2: CARDS GRID */
+        /* ========================= */
+        .assurance-cards-section {
+            background: linear-gradient(135deg, #f8d2f7 0%, #e6c2e6 100%);
+            padding: 80px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .assurance-cards-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .assurance-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 245, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .assurance-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .assurance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 21, 104, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+        
+        .assurance-card:hover::before {
+            left: 100%;
+        }
+
+        .assurance-card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .assurance-card-header h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #771568;
+            margin-bottom: 10px;
+        }
+
+        .assurance-card-price {
+            font-size: 16px;
+            color: #ff6b6b;
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .assurance-card-content {
+            text-align: center;
+        }
+
+        .assurance-offer-description {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .assurance-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .assurance-feature-tag {
+            background: linear-gradient(45deg, #771568, #ba55d3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .assurance-feature-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(119, 21, 104, 0.3);
+        }
+
+        .assurance-cta-section {
+            background: rgba(255, 214, 0, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px dashed #ffd600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .assurance-cta-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .assurance-contact-info {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .assurance-mrh-card {
+            border-left: 5px solid #4CAF50;
+        }
+
+        .assurance-incendie-card {
+            border-left: 5px solid #ba55d3;
+        }
+
+        .assurance-formules-card {
+            border-left: 5px solid #4682b4;
+        }
+
+        .assurance-garanties-card {
+            border-left: 5px solid #ff4444;
+        }
+
+        /* ========================= */
+        /* SECTION 3: FORMULES GRID */
+        /* ========================= */
+        .assurance-formules-section {
+            background: linear-gradient(135deg, #f8d2f7 0%, #e6c2e6 100%);
+            padding: 80px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .assurance-formules-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 245, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 0 auto;
+            max-width: 1000px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .assurance-formules-title {
+            text-align: center;
+            font-size: 36px;
+            color: #771568;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        .assurance-formules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+        
+        .assurance-formule-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(119, 21, 104, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .assurance-formule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(119, 21, 104, 0.2);
+        }
+        
+        .assurance-formule-card.assurance-featured {
+            transform: scale(1.05);
+            border: 2px solid #ffd600;
+            z-index: 2;
+        }
+        
+        .assurance-formule-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #771568;
+            margin-bottom: 15px;
+        }
+        
+        .assurance-formule-price {
+            font-size: 18px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .assurance-formule-features {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+            padding: 0 15px;
+        }
+        
+        .assurance-formule-features li {
+            padding: 8px 0;
+            color: #666;
+            position: relative;
+            padding-left: 25px;
+            font-size: 14px;
+        }
+        
+        .assurance-formule-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #771568;
+            font-weight: bold;
+        }
+
+        /* ========================= */
+        /* SECTION 4: CONTACT FINAL */
+        /* ========================= */
+        .assurance-contact-section {
+            background: linear-gradient(135deg, rgba(119, 21, 104, 0.9), rgba(186, 85, 211, 0.8));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .assurance-contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .assurance-contact-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .assurance-contact-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .assurance-contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+
+        /* ========================= */
+        /* RESPONSIVE GLOBAL */
+        /* ========================= */
+        @media (max-width: 768px) {
+            .assurance-hero-title {
+                font-size: 42px;
+            }
+            
+            .assurance-hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .assurance-promo-banner {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+            
+            .assurance-cards-container {
+                padding: 0 15px;
+            }
+            
+            .assurance-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+            
+            .assurance-card-header h3 {
+                font-size: 24px;
+            }
+            
+            .assurance-offer-description {
+                font-size: 16px;
+            }
+            
+            .assurance-features-list {
+                gap: 10px;
+            }
+            
+            .assurance-feature-tag {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            .assurance-contact-section h2 {
+                font-size: 28px;
+            }
+            
+            .assurance-contact-section p {
+                font-size: 16px;
+            }
+            
+            .assurance-formules-container {
+                padding: 25px 15px;
+            }
+            
+            .assurance-formules-title {
+                font-size: 28px;
+            }
+        }
+
+
+
+ .habitation-contact-section {
+            background: linear-gradient(135deg, rgba(119, 21, 104, 0.9), rgba(186, 85, 211, 0.8));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .habitation-contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .habitation-contact-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .habitation-contact-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .habitation-contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+
+
+
+
+
+        .auto-hero-section {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(119, 21, 104, 0.8), rgba(119, 21, 104, 0.6)), 
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .auto-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(119, 21, 104, 0.3), rgba(186, 85, 211, 0.2));
+            z-index: 1;
+        }
+        
+        .auto-header-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .auto-main-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: autoTitleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes autoTitleGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            to { text-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        }
+        
+        .auto-main-subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .auto-promo-banner {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: autoPromoPulse 2s infinite;
+            margin-top: 20px;
+        }
+        
+        @keyframes autoPromoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ========================= */
+        /* SECTION 2: AUTO CARDS CONTAINER */
+        /* ========================= */
+        .auto-cards-section {
+            background: linear-gradient(135deg, #f8d2f7 0%, #e6c2e6 100%);
+            padding: 80px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .auto-cards-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .auto-assurance-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 245, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .auto-assurance-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .auto-assurance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 21, 104, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+        
+        .auto-assurance-card:hover::before {
+            left: 100%;
+        }
+
+        .auto-card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .auto-card-header h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #771568;
+            margin-bottom: 10px;
+        }
+
+        .auto-card-price {
+            font-size: 16px;
+            color: #ff6b6b;
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .auto-card-content {
+            text-align: center;
+        }
+
+        .auto-offer-description {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .auto-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .auto-feature-tag {
+            background: linear-gradient(45deg, #771568, #ba55d3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .auto-feature-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(119, 21, 104, 0.3);
+        }
+
+        .auto-cta-section {
+            background: rgba(255, 214, 0, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px dashed #ffd600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .auto-cta-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .auto-contact-info {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* COULEURS SPÉCIFIQUES DES CARTES AUTO */
+        .auto-basique-card {
+            border-left: 5px solid #4CAF50;
+        }
+
+        .auto-tout-risque-card {
+            border-left: 5px solid #ba55d3;
+        }
+
+        .auto-vecturis-card {
+            border-left: 5px solid #4682b4;
+        }
+
+        .auto-dommages-card {
+            border-left: 5px solid #ff4444;
+        }
+
+        /* ========================= */
+        /* SECTION 3: AUTO CONTACT FINAL */
+        /* ========================= */
+        .auto-contact-section {
+            background: linear-gradient(135deg, rgba(119, 21, 104, 0.9), rgba(186, 85, 211, 0.8));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .auto-contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .auto-contact-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .auto-contact-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .auto-contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+
+        /* ========================= */
+        /* RESPONSIVE GLOBAL AUTO */
+        /* ========================= */
+        @media (max-width: 768px) {
+            .auto-main-title {
+                font-size: 42px;
+            }
+            
+            .auto-main-subtitle {
+                font-size: 18px;
+            }
+            
+            .auto-promo-banner {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+            
+            .auto-cards-container {
+                padding: 0 15px;
+            }
+            
+            .auto-assurance-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+            
+            .auto-card-header h3 {
+                font-size: 24px;
+            }
+            
+            .auto-offer-description {
+                font-size: 16px;
+            }
+            
+            .auto-features-list {
+                gap: 10px;
+            }
+            
+            .auto-feature-tag {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            .auto-contact-section h2 {
+                font-size: 28px;
+            }
+            
+            .auto-contact-section p {
+                font-size: 16px;
+            }
+        }
+
+
+
+
+
+
+         /***************************Styles spécifiques à la section Assurance Vie et Épargne *******************************/
+        #assurance-vie-section {
+            --vie-primary: #771568;
+            --vie-secondary: #ba55d3;
+            --vie-accent: #ff6b6b;
+            --vie-light-bg: #f8d2f7;
+            --vie-card-bg: rgba(255, 255, 255, 0.95);
+            
+            background:  #f8d2f7;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #assurance-vie-section .vie-header {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(119, 21, 104, 0.8), rgba(119, 21, 104, 0.6)), 
+                        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        #assurance-vie-section .vie-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(119, 21, 104, 0.3), rgba(186, 85, 211, 0.2));
+            z-index: 1;
+        }
+        
+        #assurance-vie-section .vie-header-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        #assurance-vie-section .vie-main-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: vieTitleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes vieTitleGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+            to { text-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        }
+        
+        #assurance-vie-section .vie-subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #assurance-vie-section .vie-promo-banner {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: viePulse 2s infinite;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        @keyframes viePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        #assurance-vie-section .vie-cards-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        #assurance-vie-section .vie-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        #assurance-vie-section .vie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        #assurance-vie-section .vie-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 21, 104, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+        
+        #assurance-vie-section .vie-card:hover::before {
+            left: 100%;
+        }
+
+        #assurance-vie-section .vie-card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        #assurance-vie-section .vie-card-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--vie-primary);
+            margin-bottom: 10px;
+        }
+
+        #assurance-vie-section .vie-card-price {
+            font-size: 16px;
+            color: var(--vie-accent);
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        #assurance-vie-section .vie-card-content {
+            text-align: center;
+        }
+
+        #assurance-vie-section .vie-offer-description {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        #assurance-vie-section .vie-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        #assurance-vie-section .vie-feature-tag {
+            background: linear-gradient(45deg, var(--vie-primary), var(--vie-secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        #assurance-vie-section .vie-feature-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(119, 21, 104, 0.3);
+        }
+
+        #assurance-vie-section .vie-cta-section {
+            background: rgba(255, 214, 0, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px dashed #ffd600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #assurance-vie-section .vie-cta-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        #assurance-vie-section .vie-contact-info {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        #assurance-vie-section .vie-retraite-card {
+            border-left: 5px solid #FFD700;
+        }
+
+        #assurance-vie-section .vie-etudes-card {
+            border-left: 5px solid #FF6B6B;
+        }
+
+        #assurance-vie-section .vie-placement-card {
+            border-left: 5px solid #8B4F8C;
+        }
+
+        #assurance-vie-section .vie-protection-card {
+            border-left: 5px solid #32CD32;
+        }
+
+        #assurance-vie-section .vie-contact-section {
+            background: linear-gradient(135deg, rgba(119, 21, 104, 0.9), rgba(186, 85, 211, 0.8));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 40px;
+        }
+
+        #assurance-vie-section .vie-contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #assurance-vie-section .vie-contact-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        #assurance-vie-section .vie-contact-button {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        #assurance-vie-section .vie-contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #assurance-vie-section .vie-main-title {
+                font-size: 42px;
+            }
+            
+            #assurance-vie-section .vie-subtitle {
+                font-size: 18px;
+            }
+            
+            #assurance-vie-section .vie-promo-banner {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+            
+            #assurance-vie-section .vie-cards-container {
+                padding: 0 15px;
+            }
+            
+            #assurance-vie-section .vie-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+            
+            #assurance-vie-section .vie-card-header h2 {
+                font-size: 24px;
+            }
+            
+            #assurance-vie-section .vie-offer-description {
+                font-size: 16px;
+            }
+            
+            #assurance-vie-section .vie-features-list {
+                gap: 10px;
+            }
+            
+            #assurance-vie-section .vie-feature-tag {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            #assurance-vie-section .vie-contact-section h2 {
+                font-size: 28px;
+            }
+            
+            #assurance-vie-section .vie-contact-section p {
+                font-size: 16px;
+            }
+        }

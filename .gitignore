@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Secrets / config locale
+.env
+
+# Modèles Transformers téléchargés (facultatif, ~1,6 Go)
+.cache/
+models/
+
+# Logs
+*.log
+
+# Config locale de l'outil de dev
+.claude/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Base de démonstration : décommenter cette ligne pour ne PAS la versionner
+# (l'application la recrée au démarrage avec les trois comptes par défaut).
+# backend/reclamations.db
