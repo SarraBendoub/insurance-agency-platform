@@ -8,6 +8,18 @@ réutiliser.
 
 ---
 
+## Aperçu
+
+| Le site public de l'agence | L'assistant comprend et classe la demande |
+|---|---|
+| ![Page d'accueil du site de l'agence](docs/screenshots/site.jpg) | ![L'assistant répond à une question puis classe un sinistre](docs/screenshots/assistant.png) |
+
+| La déclaration créée depuis la conversation | Le back-office de l'agence |
+|---|---|
+| ![Sinistre déclaré avec son numéro de suivi](docs/screenshots/ticket.png) | ![Liste des sinistres avec priorité et statut](docs/screenshots/dashboard.png) |
+
+---
+
 ## Ce que contient le projet
 
 **Le site public** (`frontend/index.html`)
