@@ -1,17 +1,23 @@
-# Plateforme de gestion des sinistres
+# Site et plateforme de gestion des sinistres d'une agence d'assurance
 
-Site public d'agence d'assurance, espace client et back-office, sur une API **Python / Flask**
-avec **SQLite**. Les demandes arrivent en texte libre : un assistant conversationnel les comprend
-en français, ouvre le dossier, collecte les informations manquantes puis renvoie un **numéro de
-suivi** que le client peut réutiliser.
+Deux choses dans un même projet : le **site public** de l'agence, et l'**application de gestion
+des sinistres** qui vit derrière, sur une API **Python / Flask** avec **SQLite**. Les demandes
+arrivent en texte libre : un assistant conversationnel les comprend en français, ouvre le dossier,
+collecte les informations manquantes puis renvoie un **numéro de suivi** que le client peut
+réutiliser.
 
 ---
 
-## Ce que fait l'application
+## Ce que contient le projet
 
-**Côté client**
+**Le site public** (`frontend/index.html`)
 
-- consulter le site de l'agence et ses produits
+Une page unique d'environ 30 000 pixels, articulée en 13 sections : accueil, chiffres clés,
+galerie, présentation de l'agence, équipe, distinctions, partenaires, contact et carte, plus une
+section par produit (auto, santé, habitation, vie, loisirs).
+
+**L'espace client** (`frontend/reclamation.html`)
+
 - dialoguer avec l'assistant : poser une question, déclarer un sinistre, suivre un dossier
 - créer un compte, se connecter, échanger des messages sur un dossier ouvert
 
@@ -34,7 +40,7 @@ mouvantes et l'absence de jeu de données annoté pour réentraîner un modèle.
 ## Architecture
 
 ```
-gat-claims-platform/
+insurance-agency-platform/
 ├── backend/
 │   ├── app.py              API Flask : 16 routes, authentification, dossiers, discussions
 │   ├── chatbot_engine.py   moteur de dialogue : compréhension du français, FAQ, machine à états
